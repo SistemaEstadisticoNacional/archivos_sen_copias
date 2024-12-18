@@ -1,0 +1,57 @@
+
+*************************************************************	BDSEN    *************************************************************
+Se borró Tabla rec_comite_satelital y todas las foraneas que iban a esta tabla
+rec_comite --- Se borró campo id_comite-satelital_fk  ... innecesario
+rec_evento_comite --- se modificó campo id_comite-satelital_fk por es_url_externa bit NOT NULL DEAFAULT 0
+rec_proyecto_comite --- se modificó campo id_comite-satelital_fk por es_url_externa bit NOT NULL DEAFAULT 0
+rec_publicacion_comite --- se modificó campo id_comite-satelital_fk por es_url_externa bit NOT NULL DEAFAULT 0
+
+
+
+
+
+*************************************************************	IOE    *************************************************************
+
+FUERA DE LA FICHA: Se borró campo id_comite-satelital 
+
+Se agrega campo ' es_municipal bit not null default 0' en tabla ioe_catalogo_oe para filtrar Fichas Municipales
+	ÚNICO CAMPO NUEVO DEL IOE
+
+Se agrega el default 0 a los campos que ya son NOT NULL para poder seguir usando la misma estructura en BD
+
+MODULO COMPLETO IDENTIFICACION --- QUEDA IDENTICA
+
+MODULO II
+	proe_ft_lineamiento --- 
+		Se agrega comentario "NO APLICA A MUNICIPAL" a los campos que se omitieron (Ruth)
+		es_req_internacional  --- se agrega Default 0
+      		es_plan_nacion_vision_pais --- se agrega Default 0
+		es_agregados_macroeconomicos --- se agrega Default 0
+	
+	ioe_ft_proe_entidad_usuario_informacion --- SE OMITIÓ TODA LA TABLA
+
+	ioe_ft_proe_coordinacion_interinstitucional
+		Se agrega comentario "NO APLICA A MUNICIPAL" a los campos que se omitieron (Ruth)
+		es_su_unidad_participacion_intersectorial_x ---  se agrega Default 0
+
+	ioe_ft_proe_entidad_externa_coord_interinstitucional --- QUEDA IDENTICA
+	
+	ioe_ft_proe_comites_coordinacion_interinstitucional  --- SE OMITIÓ TODA LA TABLA
+	
+	ioe_ft_proe_entidad_externa_coord_interinstitucional --- QUEDA IDENTICA
+
+	ioe_ft_proe_metodologia --- QUEDA IDENTICA
+
+	ioe_ft_proe_metodo_recoleccion --- SE OMITIÓ TODA LA TABLA (pero en la app vieja la 2nda pregunta se mantiene, pero ya 												    se guarda en otra tabla)
+
+	ioe_ft_proe_instituciones_proveedoras ---  QUEDA IDENTICA
+	
+	ioe_ft_proe_forma_recoleccion ---  QUEDA IDENTICA
+
+	ioe_ft_proe_procesamiento  ---  QUEDA IDENTICA
+
+	ioe_ft_proe_periodo_produccion_difusion 	
+		anio_referencia_datos ---  se agrega Default 0 --- SE OMITE CAMPO EN LA MUNICIPAL
+
+	TODAS LAS DEMÁS Tablas y campos QUEDAN IDÉNDTICO
+
